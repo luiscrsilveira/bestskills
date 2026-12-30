@@ -1,0 +1,9 @@
+node_modules/
+*.tgz
+
+# Local agent setup and private notes: not part of the tool
+.agents/
+.claude/
+.cc-sdd-backup/
+RELATORIO.md
+skills-lock.json

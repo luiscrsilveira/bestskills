@@ -1,0 +1,17 @@
+{
+  "name": "bestskills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Set up Claude Code, Codex and Antigravity for software engineering: skills, plugins and spec-driven frameworks, picked from one list.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "bestskills": "bin/bestskills.js" },
+  "files": ["bin", "src", "README.md", "README.en.md"],
+  "engines": { "node": ">=22.20.0" },
+  "scripts": {
+    "test": "node --test",
+    "refresh-catalog": "node scripts/refresh-catalog.js"
+  },
+  "keywords": ["claude-code", "codex", "antigravity", "agent-skills", "spec-driven-development", "cli"],
+  "dependencies": { "@clack/prompts": "1.9.1" }
+}

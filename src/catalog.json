@@ -1,0 +1,281 @@
+{
+  "reviewed": "2026-12-30",
+  "skillsCli": "1.13.1",
+  "groups": ["Code quality", "Security", "Testing", "Pull requests and context", "Extra tools"],
+  "methods": [
+    {
+      "id": "openspec",
+      "name": "OpenSpec",
+      "description": "Lightweight spec-driven development: propose, apply and archive changes as Markdown specs kept in the repo.",
+      "bestFor": "large features, 3+ files, vague requirements",
+      "context": "7 skills; specs add tokens to each change",
+      "warning": "Little or no benefit measured on small, well-described tasks. Sends anonymous usage stats unless disabled.",
+      "license": "MIT",
+      "repo": "Fission-AI/OpenSpec",
+      "package": { "registry": "npm", "name": "@fission-ai/openspec", "version": "2.5.0" },
+      "marker": "openspec/config.yaml",
+      "markerSkill": "openspec-propose",
+      "setup": "openspec"
+    },
+    {
+      "id": "spec-kit",
+      "name": "Spec Kit",
+      "description": "GitHub's spec-driven toolkit: constitution, specify, plan, tasks, implement.",
+      "bestFor": "teams that want explicit phases and templates",
+      "context": "9 skills; the heaviest spec phase in one 32-run test",
+      "warning": "Needs uv. Runs with --force because the folder is not empty; it may overwrite its own existing files.",
+      "license": "MIT",
+      "repo": "github/spec-kit",
+      "package": { "registry": "pypi", "name": "specify-cli", "version": "1.5.1" },
+      "marker": ".specify/integration.json",
+      "markerSkill": "speckit-specify",
+      "setup": "spec-kit"
+    },
+    {
+      "id": "bmad",
+      "name": "BMAD Method",
+      "description": "Agile workflow with specialised agents (analyst, PM, architect, developer) and guided documents.",
+      "bestFor": "products planned from scratch, many roles",
+      "context": "23 skills",
+      "warning": "Setup ends inside the agent: say \"bmad setup\" there to finish it.",
+      "license": "MIT",
+      "repo": "bmad-code-org/BMAD-METHOD",
+      "package": { "registry": "npm", "name": "bmad-method", "version": "7.3.0" },
+      "markerSkill": "bmad",
+      "setup": "bmad"
+    },
+    {
+      "id": "cc-sdd",
+      "name": "cc-sdd",
+      "description": "Kiro-style specs: requirements, design and tasks, with approval gates.",
+      "bestFor": "people used to Kiro's workflow",
+      "context": "17 skills plus a project memory file",
+      "warning": "Its installer replaces CLAUDE.md / AGENTS.md. If you have one, bestskills shows the command instead of running it. Antigravity support is beta.",
+      "license": "MIT",
+      "repo": "gotalab/cc-sdd",
+      "package": { "registry": "npm", "name": "cc-sdd", "version": "3.1.0" },
+      "markerSkill": "kiro-spec-init",
+      "setup": "cc-sdd"
+    },
+    {
+      "id": "superpowers",
+      "name": "Superpowers",
+      "description": "Full process discipline: brainstorm, plan, test-first, systematic debugging, review, verify.",
+      "bestFor": "long autonomous sessions, test-first work",
+      "context": "~850 tokens per session, plus ~800 injected at start",
+      "warning": "Benchmarks found so far show no clear pass-rate gain, and mixed cost.",
+      "license": "MIT",
+      "repo": "obra/superpowers",
+      "install": {
+        "claude-code": { "type": "plugin", "marketplace": "anthropics/claude-plugins-official", "id": "superpowers@claude-plugins-official" },
+        "codex": { "type": "manual", "text": "Open codex, run /plugins, search for \"superpowers\" and install it" },
+        "antigravity": { "type": "plugin", "url": "https://github.com/obra/superpowers" }
+      }
+    },
+    {
+      "id": "mattpocock-skills",
+      "name": "Matt Pocock skills",
+      "description": "Small composable skills: grilling, specs and tickets, TDD, debugging, code review, domain modelling.",
+      "bestFor": "step-by-step control; you trigger each stage",
+      "context": "~1,650 tokens per session",
+      "warning": "Overlaps with Superpowers: use one of them, not both.",
+      "license": "MIT",
+      "repo": "mattpocock/skills",
+      "install": {
+        "claude-code": { "type": "plugin", "marketplace": "anthropics/claude-plugins-official", "id": "mattpocock-skills@claude-plugins-official" },
+        "codex": { "type": "plugin", "marketplace": "mattpocock/skills", "id": "mattpocock-skills@mattpocock" },
+        "antigravity": { "type": "manual", "text": "Run: npx skills@latest add mattpocock/skills -a antigravity (include setup-matt-pocock-skills)" }
+      }
+    }
+  ],
+  "resources": [
+    {
+      "id": "ponytail",
+      "name": "Ponytail",
+      "group": "Code quality",
+      "default": true,
+      "description": "Pushes the agent to the smallest complete solution: reuse first, no abstractions nobody asked for.",
+      "context": "~1,400 tokens per session, plus a code map of up to ~500",
+      "warning": "Best cost evidence in this list (10% to 31% cheaper in three tests). Runs session hooks. On Antigravity only its skills load, not the hooks.",
+      "license": "MIT",
+      "repo": "DietrichGebert/ponytail",
+      "install": {
+        "claude-code": { "type": "plugin", "marketplace": "DietrichGebert/ponytail", "id": "ponytail@ponytail" },
+        "codex": { "type": "plugin", "marketplace": "DietrichGebert/ponytail", "id": "ponytail@ponytail", "after": "Open codex, run /hooks and trust Ponytail's two hooks" },
+        "antigravity": { "type": "plugin", "url": "https://github.com/DietrichGebert/ponytail" }
+      }
+    },
+    {
+      "id": "karpathy",
+      "name": "Karpathy guidelines",
+      "group": "Code quality",
+      "description": "Four rules against common LLM mistakes: think first, keep it simple, change only what is needed, verify.",
+      "context": "~105 tokens per session",
+      "warning": "Repeats much of Ponytail.",
+      "license": "MIT",
+      "repo": "multica-ai/andrej-karpathy-skills",
+      "sha": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "path": "skills/karpathy-guidelines",
+      "install": {
+        "claude-code": { "type": "plugin", "marketplace": "multica-ai/andrej-karpathy-skills", "id": "andrej-karpathy-skills@karpathy-skills" },
+        "codex": { "type": "skill" },
+        "antigravity": { "type": "skill" }
+      }
+    },
+    {
+      "id": "karpathy-rules",
+      "name": "Karpathy rules in CLAUDE.md / AGENTS.md",
+      "group": "Code quality",
+      "description": "The same four rules appended to your instruction file, so they apply to every session.",
+      "context": "~600 tokens per session",
+      "warning": "Alternative to the item above. Only appends; never replaces what you wrote.",
+      "license": "MIT",
+      "repo": "multica-ai/andrej-karpathy-skills",
+      "sha": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "file": "CLAUDE.md",
+      "marker": "## 1. Think Before Coding",
+      "install": {
+        "claude-code": { "type": "append" },
+        "codex": { "type": "append" },
+        "antigravity": { "type": "append" }
+      }
+    },
+    {
+      "id": "source-driven-development",
+      "name": "source-driven-development",
+      "group": "Code quality",
+      "default": true,
+      "description": "Checks the official docs for the version you use before writing framework code.",
+      "context": "~77 tokens, ~2,560 when used",
+      "license": "MIT",
+      "repo": "addyosmani/agent-skills",
+      "sha": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+      "path": "skills/source-driven-development"
+    },
+    {
+      "id": "find-bugs",
+      "name": "find-bugs",
+      "group": "Code quality",
+      "description": "Reviews the branch diff for bugs and vulnerabilities, without editing.",
+      "context": "~46 tokens, ~710 when used",
+      "license": "Apache-2.0",
+      "repo": "getsentry/skills",
+      "sha": "6bc9c0e69772c3511c424a063e78f396566927dd",
+      "path": "skills/find-bugs"
+    },
+    {
+      "id": "security-and-hardening",
+      "name": "security-and-hardening",
+      "group": "Security",
+      "default": true,
+      "description": "Threat modelling, OWASP, secrets, dependencies, privacy and LLM risks.",
+      "context": "~150 tokens, ~4,400 when used",
+      "license": "MIT",
+      "repo": "addyosmani/agent-skills",
+      "sha": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+      "path": "skills/security-and-hardening"
+    },
+    {
+      "id": "property-based-testing",
+      "name": "property-based-testing",
+      "group": "Testing",
+      "description": "Tests whole input domains with Hypothesis, fast-check, proptest and others.",
+      "context": "~211 tokens, ~1,070 when used",
+      "license": "CC-BY-SA-4.0",
+      "repo": "trailofbits/skills",
+      "sha": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/property-based-testing/skills/property-based-testing"
+    },
+    {
+      "id": "playwright-cli",
+      "name": "playwright-cli",
+      "group": "Testing",
+      "description": "Browser automation from the command line, for end-to-end checks.",
+      "context": "~19 tokens, ~4,430 when used",
+      "warning": "Also installs a global npm binary. It can attach to your real browser and its logins.",
+      "license": "Apache-2.0",
+      "repo": "microsoft/playwright-cli",
+      "sha": "030f1f2d2e9462631507ec8a4957d79d5f9ae5c5",
+      "path": "skills/playwright-cli",
+      "binary": "playwright-cli",
+      "package": { "registry": "npm", "name": "@playwright/cli", "version": "0.1.27" }
+    },
+    {
+      "id": "iterate-pr",
+      "name": "iterate-pr",
+      "group": "Pull requests and context",
+      "description": "Fixes CI failures and review comments until the pull request is green.",
+      "context": "~53 tokens, ~1,260 when used",
+      "warning": "Commits, pushes and may reply on the PR with your gh login.",
+      "license": "Apache-2.0",
+      "repo": "getsentry/skills",
+      "sha": "6bc9c0e69772c3511c424a063e78f396566927dd",
+      "path": "skills/iterate-pr"
+    },
+    {
+      "id": "context-engineering",
+      "name": "context-engineering",
+      "group": "Pull requests and context",
+      "description": "Organises rules files, context and session switches.",
+      "context": "~49 tokens, ~3,800 when used",
+      "license": "MIT",
+      "repo": "addyosmani/agent-skills",
+      "sha": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+      "path": "skills/context-engineering"
+    },
+    {
+      "id": "context7",
+      "name": "Context7",
+      "group": "Extra tools",
+      "description": "Fetches current library documentation for the agent.",
+      "context": "one skill plus a short rule (not measured)",
+      "warning": "Opens a browser login. Sends your documentation queries to a hosted service.",
+      "license": "MIT",
+      "repo": "upstash/context7",
+      "package": { "registry": "npm", "name": "ctx7", "version": "0.13.9" },
+      "markerSkill": "find-docs",
+      "setup": "context7"
+    },
+    {
+      "id": "ccusage",
+      "name": "ccusage",
+      "group": "Extra tools",
+      "description": "Reports token use and cost from your local session logs.",
+      "context": "none: it runs outside the agent",
+      "license": "MIT",
+      "repo": "ccusage/ccusage",
+      "install": {
+        "claude-code": { "type": "manual", "text": "Nothing to install. Run: npx ccusage@latest" },
+        "codex": { "type": "manual", "text": "Nothing to install. Run: npx ccusage@latest" },
+        "antigravity": { "type": "manual", "text": "Nothing to install. Run: npx ccusage@latest" }
+      }
+    },
+    {
+      "id": "rtk",
+      "name": "RTK",
+      "group": "Extra tools",
+      "description": "Condenses command output before it reaches the agent.",
+      "context": "not measured",
+      "warning": "No reliable cost saving measured in coding tasks. Global setup only.",
+      "license": "Apache-2.0, with a BUSL-1.1 component",
+      "repo": "rtk-ai/rtk",
+      "binary": "rtk",
+      "setup": "rtk"
+    },
+    {
+      "id": "context-mode",
+      "name": "context-mode",
+      "group": "Extra tools",
+      "description": "Keeps large tool output out of the context window and makes it searchable.",
+      "context": "~94 tokens per session, plus MCP tools (not measured)",
+      "warning": "No independent proof of savings found. Runs hooks and an MCP server.",
+      "license": "Elastic-2.0",
+      "repo": "mksglu/context-mode",
+      "install": {
+        "claude-code": { "type": "plugin", "marketplace": "mksglu/context-mode", "id": "context-mode@context-mode" },
+        "codex": { "type": "plugin", "marketplace": "mksglu/context-mode", "id": "context-mode@context-mode", "path": "plugins/claude-code", "after": "Open codex, run /hooks and trust the context-mode hooks" },
+        "antigravity": { "type": "unavailable", "reason": "no Antigravity install documented" }
+      }
+    }
+  ]
+}
